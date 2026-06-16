@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bazaar Istanbul — Turkish Grocery &amp; Halal Market | Katy, TX</title>
+  <meta name="description" content="Katy's premier Turkish grocery, halal market &amp; food hall. Certified halal meats, imported Turkish products, Antepli Baklava &amp; more at 25600 Westheimer Pkwy.">
+  <meta property="og:title" content="Bazaar Istanbul — Katy, TX">
+  <meta property="og:description" content="Authentic Turkish grocery, halal market &amp; food hall in Katy, TX. Imported products, fresh halal meats, and specialty foods.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1210;
+      background: #faf6f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TOKENS ===== */
+    :root {
+      --burg: #7c1d2e;
+      --burg-dk: #5a1320;
+      --burg-lt: #9e3349;
+      --teal: #0f4c5c;
+      --teal-dk: #093744;
+      --teal-lt: #1a6b80;
+      --gold: #c9913d;
+      --gold-lt: #dba955;
+      --gold-pale: #e8c98a;
+      --cream: #faf6f0;
+      --cream-dk: #f0e8dc;
+      --dark: #1a1210;
+      --dark-mid: #2d1f1c;
+      --txt: #1a1210;
+      --txt-sec: #5a4540;
+      --txt-mute: #8a7060;
+      --white: #ffffff;
+    }
+
+    /* ===== TYPE ===== */
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
+    .label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ===== LAYOUT ===== */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 6rem 0; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.875rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .btn-gold { background: var(--gold); color: var(--dark); }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,145,61,.4); }
+    .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,.7); color: var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--dark); }
+    .btn-teal { background: var(--teal); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-lt); transform: translateY(-2px); }
+    .btn-burg { background: var(--burg); color: var(--white); width: 100%; justify-content: center; padding: 1rem; }
+    .btn-burg:hover { background: var(--burg-lt); }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: background .3s, box-shadow .3s;
+    }
+    .nav--solid { background: var(--dark); box-shadow: 0 4px 30px rgba(0,0,0,.35); }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2rem; max-width: 1200px; margin: 0 auto;
+    }
+    .nav__logo { display: flex; align-items: center; gap: 0.7rem; color: var(--white); }
+    .nav__logo-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--white); }
+    .nav__logo-sub { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); display: block; margin-top: 1px; }
+    .nav__links { display: flex; align-items: center; gap: 2rem; }
+    .nav__links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,.8); transition: color .2s; }
+    .nav__links a:hover { color: var(--gold); }
+    .nav__phone { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--gold); white-space: nowrap; }
+    .nav__phone svg { width: 15px; height: 15px; }
+    .nav__ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav__ham span { display: block; width: 24px; height: 2px; background: var(--white); transition: all .3s; }
+
+    /* Mobile overlay */
+    .nav__mob {
+      display: none; position: fixed; inset: 0; background: var(--dark); z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem;
+    }
+    .nav__mob.open { display: flex; }
+    .nav__mob-x { position: absolute; top: 1.5rem; right: 2rem; font-size: 2rem; color: var(--white); cursor: pointer; background: none; border: none; line-height: 1; }
+    .nav__mob a { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; color: var(--white); transition: color .2s; }
+    .nav__mob a:hover { color: var(--gold); }
+    .nav__mob .mob-phone { font-family: 'Inter', sans-serif; font-size: 1.2rem; color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden;
+      background: var(--dark);
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 55%, rgba(124,29,46,.78) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(15,76,92,.65) 0%, transparent 52%),
+        linear-gradient(to right, rgba(10,6,5,.9) 0%, rgba(10,6,5,.5) 100%),
+        url('images/bazaar-interior.jpg') center/cover no-repeat;
+    }
+    .hero__pattern {
+      position: absolute; inset: 0; opacity: .045;
+      background-image:
+        repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 42px),
+        repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 42px);
+    }
+    .hero__content {
+      position: relative; z-index: 2;
+      max-width: 1200px; width: 100%; margin: 0 auto;
+      padding: 9rem 2rem 6rem; max-width: 780px;
+    }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.38rem 1rem 0.38rem 0.6rem;
+      border: 1px solid rgba(201,145,61,.4); border-radius: 2rem; margin-bottom: 2rem;
+    }
+    .hero__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .hero__badge span { font-size: 0.68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 700; color: var(--white); margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero__sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,.72); max-width: 520px; margin-bottom: 2.5rem; line-height: 1.75; }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem; }
+    .hero__stats { display: flex; flex-wrap: wrap; gap: 3rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,.1); }
+    .hero__stat-n { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .hero__stat-l { font-size: 0.68rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: .3rem; }
+    .hero__scroll {
+      position: absolute; bottom: 2.5rem; right: 2.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.35); font-size: .62rem; letter-spacing: .15em; text-transform: uppercase;
+    }
+    .hero__scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.3));
+      animation: sline 2s ease infinite;
+    }
+    @keyframes sline {
+      0%{transform:scaleY(0);transform-origin:top}
+      50%{transform:scaleY(1);transform-origin:top}
+      51%{transform:scaleY(1);transform-origin:bottom}
+      100%{transform:scaleY(0);transform-origin:bottom}
+    }
+
+    /* ===== PILLARS BAR ===== */
+    .pillars { background: var(--dark); border-top: 1px solid rgba(201,145,61,.18); }
+    .pillars__row { display: grid; grid-template-columns: repeat(3,1fr); }
+    .pillar {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 2rem; border-right: 1px solid rgba(255,255,255,.07);
+    }
+    .pillar:last-child { border-right: none; }
+    .pillar__icon {
+      flex-shrink: 0; width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(201,145,61,.12); border: 1px solid rgba(201,145,61,.28);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pillar__icon svg { width: 22px; height: 22px; color: var(--gold); }
+    .pillar__title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--white); }
+    .pillar__desc { font-size: 0.78rem; color: rgba(255,255,255,.48); margin-top: .15rem; }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--cream); }
+    .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+
+    .about__visual { position: relative; }
+    .about__art {
+      width: 100%; aspect-ratio: 4/5; overflow: hidden; position: relative;
+      background:
+        linear-gradient(135deg, rgba(90,19,32,.62) 0%, rgba(9,55,68,.52) 100%),
+        url('images/bazaar-katy-4.jpg') center/cover no-repeat;
+    }
+    .about__art-text {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 2rem;
+    }
+    .about__art-arabic { font-size: 5rem; color: rgba(201,145,61,.22); line-height: 1; }
+    .about__art-sub { font-size: 0.62rem; letter-spacing: .35em; text-transform: uppercase; color: rgba(255,255,255,.18); margin-top: .5rem; }
+    .about__float {
+      position: absolute; bottom: 2rem; left: -2.5rem;
+      background: var(--white); padding: 1.25rem 1.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+    }
+    .about__float-n { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 700; color: var(--burg); line-height: 1; }
+    .about__float-l { font-size: 0.72rem; font-weight: 500; color: var(--txt-sec); margin-top: .25rem; letter-spacing: .04em; }
+
+    .about__content .label { margin-bottom: 1rem; }
+    .about__content h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--dark); margin-bottom: 1.5rem; }
+    .about__content h2 em { font-style: italic; color: var(--burg); }
+    .about__content p { color: var(--txt-sec); line-height: 1.82; margin-bottom: 1rem; }
+
+    .about__infobox { margin-top: 2rem; padding: 1.5rem; background: var(--cream-dk); border-left: 3px solid var(--gold); }
+    .about__inforow { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: .75rem; }
+    .about__inforow:last-child { margin-bottom: 0; }
+    .about__inforow svg { width: 17px; height: 17px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+    .about__inforow span { font-size: .875rem; color: var(--txt-sec); }
+    .about__inforow a { color: var(--burg); font-weight: 600; }
+
+    /* ===== VENDORS ===== */
+    .vendors { background: var(--teal-dk); }
+    .vendors .label { color: rgba(201,145,61,.75); margin-bottom: 1rem; }
+    .vendors__hd h2 { font-size: clamp(1.8rem,3.5vw,2.8rem); color: var(--white); margin-bottom: 1rem; }
+    .vendors__hd p { font-size: 1rem; color: rgba(255,255,255,.55); max-width: 480px; }
+    .vendors__grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+
+    .vcard {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
+      padding: 2rem; transition: all .28s ease; position: relative; overflow: hidden;
+    }
+    .vcard::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gold); transform:scaleX(0); transition:transform .28s ease; }
+    .vcard:hover { background: rgba(255,255,255,.08); transform: translateY(-5px); }
+    .vcard:hover::before { transform: scaleX(1); }
+    .vcard--feat { border-color: rgba(201,145,61,.4); }
+    .vcard--feat::before { transform: scaleX(1); }
+    .vcard__badge { display: inline-block; padding: .2rem .6rem; background: var(--gold); color: var(--dark); font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+    .vcard__icon { width: 50px; height: 50px; border-radius: 50%; background: rgba(201,145,61,.12); border: 1px solid rgba(201,145,61,.22); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+    .vcard__icon svg { width: 24px; height: 24px; color: var(--gold-pale); }
+    .vcard h3 { font-size: 1.35rem; color: var(--white); margin-bottom: .35rem; }
+    .vcard__type { font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: .75rem; }
+    .vcard p { font-size: .86rem; color: rgba(255,255,255,.58); line-height: 1.65; }
+
+    /* ===== INVENTORY ===== */
+    .inventory { background: var(--cream); }
+    .inventory__hd { text-align: center; margin-bottom: 4rem; }
+    .inventory__hd .label { margin-bottom: 1rem; }
+    .inventory__hd h2 { font-size: clamp(2rem,4vw,3.2rem); color: var(--dark); margin-bottom: 1rem; }
+    .inventory__hd h2 em { font-style: italic; color: var(--burg); }
+    .inventory__hd p { font-size: 1rem; color: var(--txt-sec); max-width: 500px; margin: 0 auto; }
+    .inv__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-bottom: 3rem; }
+
+    .icard {
+      background: var(--white); border: 1px solid rgba(0,0,0,.07);
+      padding: 1.75rem; position: relative; transition: all .28s ease;
+    }
+    .icard:hover { box-shadow: 0 14px 40px rgba(0,0,0,.1); transform: translateY(-3px); }
+    .icard__badge {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      padding: .2rem .65rem; font-size: .62rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; border-radius: 1rem;
+    }
+    .badge-in { background: rgba(34,139,34,.1); color: #1a7a1a; border: 1px solid rgba(34,139,34,.22); }
+    .badge-lim { background: rgba(201,145,61,.13); color: #8a6215; border: 1px solid rgba(201,145,61,.28); }
+    .badge-call { background: rgba(124,29,46,.09); color: var(--burg); border: 1px solid rgba(124,29,46,.22); }
+    .icard__icon { width: 46px; height: 46px; border-radius: 8px; background: var(--cream-dk); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+    .icard__icon svg { width: 24px; height: 24px; color: var(--burg); }
+    .icard h3 { font-size: 1.12rem; color: var(--dark); margin-bottom: .75rem; }
+    .icard__items li {
+      font-size: .82rem; color: var(--txt-sec); padding: .3rem 0;
+      border-bottom: 1px solid rgba(0,0,0,.05);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .icard__items li::before { content:''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .icard__items li:last-child { border-bottom: none; }
+
+    .inv__cta {
+      background: var(--dark); padding: 3rem; display: flex; align-items: center;
+      justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .inv__cta h3 { font-size: 1.55rem; color: var(--white); margin-bottom: .4rem; }
+    .inv__cta p { font-size: .875rem; color: rgba(255,255,255,.58); }
+    .inv__phone { display: flex; align-items: center; gap: .75rem; }
+    .inv__phone-ico { width: 50px; height: 50px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .inv__phone-ico svg { width: 22px; height: 22px; color: var(--dark); }
+    .inv__phone-num { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .inv__phone-lbl { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+
+    .inv__signup {
+      background: var(--white); border: 1px solid rgba(0,0,0,.08);
+      padding: 2rem 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    }
+    .inv__signup h3 { font-size: 1.3rem; color: var(--dark); margin-bottom: .25rem; }
+    .inv__signup p { font-size: .84rem; color: var(--txt-mute); }
+    .signup__row { display: flex; flex-shrink: 0; }
+    .signup__row input {
+      padding: .75rem 1.25rem; font-family: 'Inter', sans-serif; font-size: .875rem;
+      border: 1.5px solid rgba(0,0,0,.18); border-right: none; background: var(--cream);
+      outline: none; width: 260px; transition: border-color .2s;
+    }
+    .signup__row input:focus { border-color: var(--teal); }
+    .signup__row button {
+      padding: .75rem 1.4rem; background: var(--teal); color: var(--white);
+      border: none; font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 600;
+      letter-spacing: .05em; text-transform: uppercase; cursor: pointer; transition: background .2s; white-space: nowrap;
+    }
+    .signup__row button:hover { background: var(--teal-lt); }
+    .signup-ok { display: none; font-size: .875rem; font-weight: 600; color: #1a7a1a; margin-top: .5rem; }
+
+    /* ===== WHOLESALE ===== */
+    .wholesale { background: var(--dark); }
+    .wholesale__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .wholesale__l .label { color: rgba(201,145,61,.8); margin-bottom: 1rem; }
+    .wholesale__l h2 { font-size: clamp(1.8rem,3.5vw,3rem); color: var(--white); margin-bottom: 1.5rem; line-height: 1.15; }
+    .wholesale__l h2 em { font-style: italic; color: var(--gold); }
+    .wholesale__l > p { color: rgba(255,255,255,.62); line-height: 1.8; margin-bottom: 2rem; }
+
+    .ws__features { margin-bottom: 2.5rem; }
+    .ws__feat { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.35rem; }
+    .ws__feat-ico {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      background: rgba(201,145,61,.12); border: 1px solid rgba(201,145,61,.22);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ws__feat-ico svg { width: 17px; height: 17px; color: var(--gold); }
+    .ws__feat h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--white); margin-bottom: .2rem; }
+    .ws__feat p { font-size: .82rem; color: rgba(255,255,255,.48); }
+
+    .ws__clients { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.1); }
+    .ws__clients-lbl { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-bottom: 1rem; }
+    .ws__tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .ws__tag { padding: .3rem .75rem; border: 1px solid rgba(255,255,255,.14); font-size: .78rem; color: rgba(255,255,255,.55); }
+
+    /* Form */
+    .ws__form { background: var(--white); padding: 2.5rem; }
+    .ws__form h3 { font-size: 1.5rem; color: var(--dark); margin-bottom: .4rem; }
+    .ws__form > p { font-size: .875rem; color: var(--txt-mute); margin-bottom: 1.75rem; }
+    .fg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .ff { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .ff label { font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--txt-sec); }
+    .ff .req { color: var(--burg); margin-left: 2px; }
+    .ff input, .ff select, .ff textarea {
+      padding: .75rem 1rem; font-family: 'Inter', sans-serif; font-size: .875rem;
+      border: 1.5px solid rgba(0,0,0,.15); background: var(--cream);
+      outline: none; color: var(--txt); transition: border-color .2s;
+    }
+    .ff input:focus, .ff select:focus, .ff textarea:focus { border-color: var(--teal); background: var(--white); }
+    .ff textarea { resize: vertical; min-height: 90px; }
+    .ff select { cursor: pointer; }
+
+    .form-success {
+      display: none; text-align: center; padding: 3rem 2rem;
+    }
+    .form-success__ico {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(34,139,34,.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;
+    }
+    .form-success__ico svg { width: 32px; height: 32px; color: #228b22; }
+    .form-success h3 { font-size: 1.5rem; color: var(--dark); margin-bottom: .75rem; }
+    .form-success p { font-size: .9rem; color: var(--txt-sec); line-height: 1.65; }
+
+    /* ===== HOURS / LOCATION ===== */
+    .location { background: var(--cream); }
+    .loc__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+    .loc__l .label { margin-bottom: 1rem; }
+    .loc__l h2 { font-size: clamp(1.8rem,3.5vw,2.8rem); color: var(--dark); margin-bottom: 2rem; }
+
+    .hours-list { margin-bottom: 2.5rem; }
+    .hrow { display: flex; justify-content: space-between; align-items: center; padding: .9rem 0; border-bottom: 1px solid rgba(0,0,0,.07); }
+    .hrow:first-child { border-top: 1px solid rgba(0,0,0,.07); }
+    .hrow__day { font-size: .875rem; font-weight: 500; color: var(--txt); }
+    .hrow__time { font-size: .875rem; color: var(--txt-sec); }
+    .hrow--hi .hrow__time { color: var(--burg); font-weight: 600; }
+
+    .loc__addr { padding: 1.5rem; background: var(--cream-dk); border-left: 3px solid var(--gold); margin-bottom: 1.5rem; }
+    .loc__addr strong { display: block; font-size: 1rem; color: var(--txt); margin-bottom: .25rem; }
+    .loc__addr p { font-size: .875rem; color: var(--txt-sec); line-height: 1.65; }
+
+    .loc__map {
+      background: linear-gradient(135deg, var(--teal-dk) 0%, var(--dark) 100%);
+      aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .loc__map::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,145,61,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,145,61,.07) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .loc__map-inner { position: relative; text-align: center; }
+    .loc__pin {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--burg);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;
+      box-shadow: 0 0 0 16px rgba(124,29,46,.2), 0 0 0 32px rgba(124,29,46,.1);
+    }
+    .loc__pin svg { width: 28px; height: 28px; color: var(--white); }
+    .loc__map-inner p { color: rgba(255,255,255,.68); font-size: .9rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: #110d0c; padding: 4rem 0 2rem; border-top: 1px solid rgba(201,145,61,.18); }
+    .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+
+    .footer__brand { max-width: 300px; }
+    .footer__logo { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+    .footer__logo-t { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--white); }
+    .footer__brand p { font-size: .84rem; color: rgba(255,255,255,.42); line-height: 1.75; margin-bottom: 1.5rem; }
+    .footer__socials { display: flex; gap: .65rem; }
+    .footer__socials a {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center; transition: background .2s;
+    }
+    .footer__socials a:hover { background: var(--gold); }
+    .footer__socials svg { width: 17px; height: 17px; color: var(--white); }
+
+    .footer__col h4 { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+    .footer__links li { margin-bottom: .55rem; }
+    .footer__links a { font-size: .875rem; color: rgba(255,255,255,.48); transition: color .2s; }
+    .footer__links a:hover { color: var(--white); }
+    .footer__info p { font-size: .84rem; color: rgba(255,255,255,.48); line-height: 1.85; }
+    .footer__info a { color: var(--gold); }
+
+    .footer__btm {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.07); flex-wrap: wrap; gap: 1rem;
+    }
+    .footer__btm p { font-size: .78rem; color: rgba(255,255,255,.28); }
+    .footer__badges { display: flex; gap: .65rem; }
+    .footer__bdg { padding: .22rem .7rem; border: 1px solid rgba(255,255,255,.13); font-size: .68rem; color: rgba(255,255,255,.38); letter-spacing: .05em; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about__grid, .wholesale__grid, .loc__grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about__visual { max-width: 480px; }
+      .inv__grid { grid-template-columns: repeat(2,1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 4rem 0; }
+      .wrap { padding: 0 1.25rem; }
+      .nav__links, .nav__phone { display: none; }
+      .nav__ham { display: flex; }
+      .pillars__row { grid-template-columns: 1fr; }
+      .pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .pillar:last-child { border-bottom: none; }
+      .about__float { left: -.5rem; }
+      .inv__grid { grid-template-columns: 1fr; }
+      .inv__cta { flex-direction: column; align-items: flex-start; padding: 1.75rem; }
+      .inv__signup { flex-direction: column; padding: 1.5rem; }
+      .signup__row { width: 100%; flex-direction: column; }
+      .signup__row input { width: 100%; border-right: 1.5px solid rgba(0,0,0,.18); border-bottom: none; }
+      .fg2 { grid-template-columns: 1fr; }
+      .ws__form { padding: 1.75rem; }
+      .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer__brand { max-width: none; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero__ctas { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+      .footer__btm { flex-direction: column; text-align: center; }
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery { background: var(--cream-dk); }
+    .gallery__hd { text-align: center; margin-bottom: 3rem; }
+    .gallery__hd .label { margin-bottom: .75rem; }
+    .gallery__hd h2 { font-size: clamp(1.8rem,3.5vw,2.8rem); color: var(--dark); }
+    .gallery__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem; }
+    .gallery__item { overflow: hidden; aspect-ratio: 4/3; background: var(--cream-dk); }
+    .gallery__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+    .gallery__item:hover img { transform: scale(1.05); }
+    @media (max-width: 768px) {
+      .gallery__grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 480px) {
+      .gallery__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== VCARD PHOTO ===== */
+    .vcard__photo { margin: -2rem -2rem 1.5rem; overflow: hidden; height: 165px; }
+    .vcard__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="18" cy="18" r="16.5" stroke="#c9913d" stroke-width="1.4"/>
+        <path d="M19.5 11.5a7.5 7.5 0 1 0 .01 13 5.5 5.5 0 1 1-.01-13z" fill="#c9913d"/>
+        <polygon points="26,9 27.4,13.2 31.8,13.2 28.3,15.7 29.6,20 26,17.5 22.4,20 23.7,15.7 20.2,13.2 24.6,13.2" fill="#c9913d"/>
+      </svg>
+      <div>
+        <span class="nav__logo-title">Bazaar Istanbul</span>
+        <span class="nav__logo-sub">Katy, Texas</span>
+      </div>
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#vendors">Vendors</a></li>
+      <li><a href="#inventory">What's In Stock</a></li>
+      <li><a href="#wholesale">Wholesale</a></li>
+      <li><a href="#location">Hours</a></li>
+    </ul>
+
+    <a href="tel:+18323673839" class="nav__phone" aria-label="Call us">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+      </svg>
+      (832) 367-3839
+    </a>
+
+    <button class="nav__ham" id="navHam" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="nav__mob" id="navMob" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="nav__mob-x" id="navMobClose" aria-label="Close menu">&#x2715;</button>
+  <a href="#about" class="mob-nav-link">About</a>
+  <a href="#vendors" class="mob-nav-link">Vendors</a>
+  <a href="#inventory" class="mob-nav-link">What's In Stock</a>
+  <a href="#wholesale" class="mob-nav-link">Wholesale</a>
+  <a href="#location" class="mob-nav-link">Hours</a>
+  <a href="tel:+18323673839" class="mob-phone">(832) 367-3839</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__pattern" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <div class="hero__badge" aria-hidden="true">
+      <div class="hero__dot"></div>
+      <span>Now Open in Katy, TX</span>
+    </div>
+
+    <h1>Your Turkish &amp; <em>Halal Market</em><br>in Katy, TX</h1>
+
+    <p class="hero__sub">Authentic imported groceries, fresh halal meats, and specialty foods from Turkey and beyond — all under one roof in Katy's premier international food hall.</p>
+
+    <div class="hero__ctas">
+      <a href="#inventory" class="btn btn-gold">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        See What's In Stock
+      </a>
+      <a href="#wholesale" class="btn btn-outline">Wholesale Inquiries</a>
+    </div>
+
+    <div class="hero__stats">
+      <div>
+        <div class="hero__stat-n">100%</div>
+        <div class="hero__stat-l">Certified Halal</div>
+      </div>
+      <div>
+        <div class="hero__stat-n">500+</div>
+        <div class="hero__stat-l">Products</div>
+      </div>
+      <div>
+        <div class="hero__stat-n">6+</div>
+        <div class="hero__stat-l">Vendor Partners</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== PILLARS BAR ===== -->
+<div class="pillars" aria-label="Key features">
+  <div class="pillars__row">
+    <div class="pillar">
+      <div class="pillar__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="pillar__title">Certified Halal</div>
+        <div class="pillar__desc">All meats certified &amp; sourced with care</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <div class="pillar__title">Imported Direct</div>
+        <div class="pillar__desc">Authentic Turkish &amp; Mediterranean products</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <div>
+        <div class="pillar__title">Wholesale Available</div>
+        <div class="pillar__desc">Bulk orders for restaurants, mosques &amp; caterers</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="about__grid">
+      <div class="about__visual" aria-hidden="true">
+        <div class="about__art">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.12" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <pattern id="ptile" width="80" height="80" patternUnits="userSpaceOnUse">
+                <polygon points="40,5 75,20 75,60 40,75 5,60 5,20" fill="none" stroke="#c9913d" stroke-width=".8"/>
+                <circle cx="40" cy="40" r="8" fill="none" stroke="#c9913d" stroke-width=".8"/>
+                <line x1="40" y1="5" x2="40" y2="75" stroke="#c9913d" stroke-width=".4"/>
+                <line x1="5" y1="40" x2="75" y2="40" stroke="#c9913d" stroke-width=".4"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#ptile)"/>
+          </svg>
+          <div class="about__art-text">
+            <div class="about__art-arabic">بازار</div>
+            <div class="about__art-sub">Istanbul · Katy TX</div>
+          </div>
+        </div>
+        <div class="about__float">
+          <div class="about__float-n">Katy</div>
+          <div class="about__float-l">Westheimer Pkwy<br>Turkish &amp; Halal Market</div>
+        </div>
+      </div>
+
+      <div class="about__content">
+        <span class="label">About Us</span>
+        <h2 id="about-h">Where <em>Community</em> Finds Its Flavors</h2>
+        <p>Bazaar Istanbul is Katy's premier Turkish grocery store, halal market, and food hall — all under one roof. We bring the flavors and traditions of Turkey and the broader Mediterranean world to the heart of West Houston.</p>
+        <p>From whole and cut halal meats to imported Turkish cheeses, hand-selected spices, artisan breads, and Eid qurbani services, every product we carry reflects a commitment to authenticity and community.</p>
+        <p>Inside our food hall, specialty vendors including the celebrated Antepli Baklava serve the community fresh and daily. We proudly serve Katy's growing Turkish, Arab, South Asian, and broader international community.</p>
+
+        <div class="about__infobox">
+          <div class="about__inforow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>25600 Westheimer Pkwy #100, Katy, TX 77494</span>
+          </div>
+          <div class="about__inforow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            <span><a href="tel:+18323673839">(832) 367-3839</a></span>
+          </div>
+          <div class="about__inforow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Mon–Thu &amp; Sun 9:00 AM – 9:00 PM &nbsp;·&nbsp; Fri–Sat 9:00 AM – 10:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VENDORS ===== -->
+<section class="vendors" id="vendors" aria-labelledby="vendors-h">
+  <div class="wrap">
+    <div class="vendors__hd">
+      <span class="label">Food Hall</span>
+      <h2 id="vendors-h">Vendors Inside the Market</h2>
+      <p>Bazaar Istanbul is home to a curated selection of specialty food vendors — each bringing something exceptional to the community.</p>
+    </div>
+
+    <div class="vendors__grid">
+      <!-- Antepli Baklava -->
+      <div class="vcard vcard--feat">
+        <div class="vcard__photo">
+          <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80" alt="Fresh Turkish baklava pastries at Antepli Baklava" loading="lazy">
+        </div>
+        <div class="vcard__badge">Featured Vendor</div>
+        <div class="vcard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Antepli Baklava</h3>
+        <div class="vcard__type">Turkish Sweets &amp; Confections</div>
+        <p>World-class Gaziantep-style baklava, fresh Turkish delight, kadayıf, and hand-crafted pastries made daily. One of Houston's most celebrated Turkish dessert destinations — inside Bazaar Istanbul Katy.</p>
+      </div>
+
+      <!-- Turkish Kitchen -->
+      <div class="vcard">
+        <div class="vcard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Turkish Kitchen</h3>
+        <div class="vcard__type">Hot Food &amp; Dine-In</div>
+        <p>Fresh homemade Turkish dishes served daily — lentil soup, köfte plates, lahmacun, and gözleme. Authentic home cooking in a warm food hall setting. Dine in or take out.</p>
+      </div>
+
+      <!-- Turkish Café -->
+      <div class="vcard">
+        <div class="vcard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3>Turkish Café</h3>
+        <div class="vcard__type">Tea, Coffee &amp; Pastries</div>
+        <p>Authentic Turkish çay, strong Turkish coffee, and fresh pastries. A warm gathering spot for the community — the perfect stop before or after exploring the market.</p>
+      </div>
+
+      <!-- Vendor opportunities -->
+      <div class="vcard">
+        <div class="vcard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <h3>Your Concept Here</h3>
+        <div class="vcard__type">Vendor Opportunities Available</div>
+        <p>Interested in bringing your food concept to Bazaar Istanbul? We're always open to conversations with quality food businesses looking to reach Katy's international community. Call us to discuss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery" aria-labelledby="gallery-h">
+  <div class="wrap">
+    <div class="gallery__hd">
+      <span class="label">Inside the Market</span>
+      <h2 id="gallery-h">A Taste of What Awaits</h2>
+    </div>
+    <div class="gallery__grid">
+      <div class="gallery__item">
+        <img src="images/bazaar-katy-1.jpg" alt="Bazaar Istanbul storefront exterior in Katy, TX" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="images/bazaar-katy-2.jpg" alt="Kurukahveci Mehmet Efendi Turkish coffee on display" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="images/bazaar-katy-3.jpg" alt="Imported Turkish and Middle Eastern dry goods on shelves" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=800&q=80" alt="Fresh Turkish baklava pastries" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80" alt="International food and specialty products" loading="lazy">
+      </div>
+      <div class="gallery__item">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="International food market with fresh produce" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT'S IN STOCK ===== -->
+<section class="inventory" id="inventory" aria-labelledby="inv-h">
+  <div class="wrap">
+    <div class="inventory__hd">
+      <span class="label">Know Before You Drive</span>
+      <h2 id="inv-h"><em>What's</em> In Stock</h2>
+      <p>Our inventory changes weekly with new shipments from Turkey and the Mediterranean. Here's what we currently carry — call to confirm specific items before making the trip.</p>
+    </div>
+
+    <div class="inv__grid">
+      <!-- Fresh Halal Meats -->
+      <div class="icard">
+        <span class="icard__badge badge-in">In Stock ✓</span>
+        <div class="icard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8C8 10 5.9 16.17 3.82 19.18L2 22l1-.5c3-1.5 5-2.2 8-2.5 3.29-.36 5-2.5 5-5 0-5-8-11-8-11s4.5 2 9 4.5z"/></svg>
+        </div>
+        <h3>Fresh Halal Meats</h3>
+        <ul class="icard__items">
+          <li>Whole &amp; cut lamb (leg, shoulder, rack)</li>
+          <li>Grass-fed halal beef (ribeye, ground, ribs)</li>
+          <li>Halal chicken (whole, parts, wings)</li>
+          <li>Goat cuts &amp; whole goat (by reservation)</li>
+          <li>Eid &amp; qurbani shares (cow &amp; lamb)</li>
+        </ul>
+      </div>
+
+      <!-- Turkish Dairy & Cheese -->
+      <div class="icard">
+        <span class="icard__badge badge-in">In Stock ✓</span>
+        <div class="icard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v4l-9 5-9-5V3z"/><path d="M3 7v14h18V7"/></svg>
+        </div>
+        <h3>Turkish Dairy &amp; Cheese</h3>
+        <ul class="icard__items">
+          <li>Beyaz peynir (white feta-style)</li>
+          <li>Kaşar (aged &amp; fresh)</li>
+          <li>Tulum peyniri (aged cave cheese)</li>
+          <li>Ayran &amp; Turkish yogurt</li>
+          <li>Kaymak (clotted cream)</li>
+        </ul>
+      </div>
+
+      <!-- Bakery & Bread -->
+      <div class="icard">
+        <span class="icard__badge badge-lim">Limited</span>
+        <div class="icard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3>Bakery &amp; Bread</h3>
+        <ul class="icard__items">
+          <li>Simit (sesame bread rings)</li>
+          <li>Pide (Turkish flatbread)</li>
+          <li>Poğaça (filled pastry rolls)</li>
+          <li>Açma (soft Turkish rolls)</li>
+          <li>Imported Turkish crackers &amp; breads</li>
+        </ul>
+      </div>
+
+      <!-- Pantry & Spices -->
+      <div class="icard">
+        <span class="icard__badge badge-in">In Stock ✓</span>
+        <div class="icard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>
+        </div>
+        <h3>Pantry &amp; Spices</h3>
+        <ul class="icard__items">
+          <li>Sumac, isot (Urfa pepper), pul biber</li>
+          <li>Turkish çay (Çaykur, Doğadan)</li>
+          <li>Premium olives &amp; olive oil</li>
+          <li>Dried fruits, nuts &amp; seeds</li>
+          <li>Imported Turkish jams &amp; spreads</li>
+        </ul>
+      </div>
+
+      <!-- Sweets & Baklava -->
+      <div class="icard">
+        <span class="icard__badge badge-in">In Stock ✓</span>
+        <div class="icard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Sweets &amp; Baklava</h3>
+        <ul class="icard__items">
+          <li>Antepli baklava (fresh, assorted trays)</li>
+          <li>Turkish delight (lokum)</li>
+          <li>Helva (sesame &amp; tahini)</li>
+          <li>Macun &amp; traditional candies</li>
+          <li>Seasonal specialty sweets</li>
+        </ul>
+      </div>
+
+      <!-- Frozen Specialties -->
+      <div class="icard">
+        <span class="icard__badge badge-call">Call to Confirm</span>
+        <div class="icard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        </div>
+        <h3>Frozen Specialties</h3>
+        <ul class="icard__items">
+          <li>Börek (spinach, cheese, meat)</li>
+          <li>Lahmacun (Turkish pizza)</li>
+          <li>Mantı (Turkish dumplings)</li>
+          <li>Gözleme (stuffed flatbread)</li>
+          <li>Imported Turkish ready meals</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Call CTA -->
+    <div class="inv__cta">
+      <div>
+        <h3>Not Sure If We Have It?</h3>
+        <p>Inventory shifts with every shipment. Give us a quick call before making the drive — we'll confirm availability in seconds.</p>
+      </div>
+      <a href="tel:+18323673839" class="inv__phone" aria-label="Call (832) 367-3839">
+        <div class="inv__phone-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div>
+          <div class="inv__phone-num">(832) 367-3839</div>
+          <div class="inv__phone-lbl">Call to confirm stock</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Email signup -->
+    <div class="inv__signup">
+      <div>
+        <h3>Get Notified When Your Item Arrives</h3>
+        <p>New shipments land weekly. Drop your email and we'll alert you when your favorite products are back in stock.</p>
+      </div>
+      <div>
+        <div class="signup__row" id="signupRow">
+          <input type="email" id="signupEmail" placeholder="your@email.com" aria-label="Email address for stock alerts">
+          <button type="button" onclick="doSignup()">Notify Me</button>
+        </div>
+        <p class="signup-ok" id="signupOk" aria-live="polite">✓ You're on the list! We'll notify you when new shipments arrive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHOLESALE & CATERING ===== -->
+<section class="wholesale" id="wholesale" aria-labelledby="ws-h">
+  <div class="wrap">
+    <div class="wholesale__grid">
+      <div class="wholesale__l">
+        <span class="label">B2B &amp; Bulk Orders</span>
+        <h2 id="ws-h">Supplying Restaurants, <em>Caterers</em> &amp; Organizations</h2>
+        <p>Bazaar Istanbul supplies certified halal and specialty Turkish products to businesses across the Greater Houston area. Whether you need bulk halal meats, imported pantry goods, or catering platters — we're your wholesale partner.</p>
+
+        <div class="ws__features">
+          <div class="ws__feat">
+            <div class="ws__feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8C8 10 5.9 16.17 3.82 19.18L2 22l1-.5c3-1.5 5-2.2 8-2.5 3.29-.36 5-2.5 5-5 0-5-8-11-8-11s4.5 2 9 4.5z"/></svg>
+            </div>
+            <div>
+              <h4>Bulk Halal Meats</h4>
+              <p>Certified halal beef, lamb, chicken &amp; goat — cut to specification, packaged for commercial use.</p>
+            </div>
+          </div>
+          <div class="ws__feat">
+            <div class="ws__feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <h4>Specialty Turkish &amp; Mediterranean Products</h4>
+              <p>Imported cheeses, spices, pantry goods, sweets, and breads — available in volume, direct from our inventory.</p>
+            </div>
+          </div>
+          <div class="ws__feat">
+            <div class="ws__feat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <div>
+              <h4>Custom Catering Platters</h4>
+              <p>Baklava trays, mezze spreads, charcuterie, and traditional Turkish sweets for events &amp; gatherings.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ws__clients">
+          <div class="ws__clients-lbl">Who We Serve</div>
+          <div class="ws__tags">
+            <span class="ws__tag">Restaurants</span>
+            <span class="ws__tag">Halal Catering</span>
+            <span class="ws__tag">Mosques &amp; Islamic Centers</span>
+            <span class="ws__tag">Event Planners</span>
+            <span class="ws__tag">Schools &amp; Organizations</span>
+            <span class="ws__tag">Hotels &amp; Hospitality</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INQUIRY FORM -->
+      <div class="ws__form" id="wsFormWrap">
+        <h3>Send a Wholesale Inquiry</h3>
+        <p>Fill out the form below and our team will get back to you within 1 business day.</p>
+
+        <div id="wsFormBody">
+          <div class="fg2">
+            <div class="ff">
+              <label>Business Name <span class="req">*</span></label>
+              <input type="text" placeholder="e.g. Al Nour Restaurant" autocomplete="organization">
+            </div>
+            <div class="ff">
+              <label>Contact Name <span class="req">*</span></label>
+              <input type="text" placeholder="Your full name" autocomplete="name">
+            </div>
+          </div>
+
+          <div class="fg2">
+            <div class="ff">
+              <label>Phone <span class="req">*</span></label>
+              <input type="tel" placeholder="(832) 000-0000" autocomplete="tel">
+            </div>
+            <div class="ff">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" placeholder="you@business.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="ff">
+            <label>Business Type <span class="req">*</span></label>
+            <select>
+              <option value="" disabled selected>Select your business type</option>
+              <option>Restaurant</option>
+              <option>Catering Company</option>
+              <option>Mosque or Islamic Center</option>
+              <option>Event Planner</option>
+              <option>Grocery / Retail</option>
+              <option>School or Organization</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="ff">
+            <label>Products You Need</label>
+            <textarea placeholder="e.g. Bulk halal lamb, Turkish cheese assortment, baklava trays for events..."></textarea>
+          </div>
+
+          <div class="ff">
+            <label>Estimated Monthly Volume</label>
+            <select>
+              <option value="" disabled selected>Select volume range</option>
+              <option>Under $500</option>
+              <option>$500 – $2,000</option>
+              <option>$2,000 – $5,000</option>
+              <option>$5,000+</option>
+            </select>
+          </div>
+
+          <div class="ff">
+            <label>Message / Special Requirements</label>
+            <textarea rows="3" placeholder="Delivery needs, specific requirements, questions..."></textarea>
+          </div>
+
+          <button type="button" class="btn btn-burg" onclick="doFormSubmit()" style="margin-top:.25rem;font-size:.85rem;letter-spacing:.07em;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Wholesale Inquiry
+          </button>
+        </div>
+
+        <div class="form-success" id="wsFormSuccess" aria-live="polite">
+          <div class="form-success__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Inquiry Received!</h3>
+          <p>Thank you for reaching out. Our team will review your details and contact you within 1 business day at the phone number or email you provided.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOURS & LOCATION ===== -->
+<section class="location" id="location" aria-labelledby="loc-h">
+  <div class="wrap">
+    <div class="loc__grid">
+      <div class="loc__l">
+        <span class="label">Visit Us</span>
+        <h2 id="loc-h">Hours &amp; Location</h2>
+
+        <div class="hours-list">
+          <div class="hrow">
+            <span class="hrow__day">Sunday</span>
+            <span class="hrow__time">9:00 AM – 9:00 PM</span>
+          </div>
+          <div class="hrow">
+            <span class="hrow__day">Monday</span>
+            <span class="hrow__time">9:00 AM – 9:00 PM</span>
+          </div>
+          <div class="hrow">
+            <span class="hrow__day">Tuesday</span>
+            <span class="hrow__time">9:00 AM – 9:00 PM</span>
+          </div>
+          <div class="hrow">
+            <span class="hrow__day">Wednesday</span>
+            <span class="hrow__time">9:00 AM – 9:00 PM</span>
+          </div>
+          <div class="hrow">
+            <span class="hrow__day">Thursday</span>
+            <span class="hrow__time">9:00 AM – 9:00 PM</span>
+          </div>
+          <div class="hrow hrow--hi">
+            <span class="hrow__day">Friday</span>
+            <span class="hrow__time">9:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hrow hrow--hi">
+            <span class="hrow__day">Saturday</span>
+            <span class="hrow__time">9:00 AM – 10:00 PM</span>
+          </div>
+        </div>
+
+        <div class="loc__addr">
+          <strong>Bazaar Istanbul — Katy</strong>
+          <p>25600 Westheimer Pkwy #100<br>Katy, TX 77494</p>
+        </div>
+
+        <a href="https://maps.google.com/?q=25600+Westheimer+Pkwy+Katy+TX+77494"
+           target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Get Directions on Google Maps
+        </a>
+      </div>
+
+      <div class="loc__map" aria-label="Map placeholder — open in Google Maps for directions">
+        <div class="loc__map-inner">
+          <div class="loc__pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <p>25600 Westheimer Pkwy #100<br>Katy, TX 77494</p>
+          <a href="https://maps.google.com/?q=25600+Westheimer+Pkwy+Katy+TX+77494"
+             target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" aria-label="Footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" stroke="#c9913d" stroke-width="1.4"/>
+            <path d="M19.5 11.5a7.5 7.5 0 1 0 .01 13 5.5 5.5 0 1 1-.01-13z" fill="#c9913d"/>
+            <polygon points="26,9 27.4,13.2 31.8,13.2 28.3,15.7 29.6,20 26,17.5 22.4,20 23.7,15.7 20.2,13.2 24.6,13.2" fill="#c9913d"/>
+          </svg>
+          <span class="footer__logo-t">Bazaar Istanbul</span>
+        </div>
+        <p>Katy's premier Turkish grocery, halal market, and food hall — proudly serving the Turkish, Arab, South Asian, and international community with authentic flavors.</p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com/bazaaristanbulkaty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @bazaaristanbulkaty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/bazaaristanbultx/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="tel:+18323673839" aria-label="Call (832) 367-3839">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul class="footer__links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#vendors">Vendors</a></li>
+          <li><a href="#inventory">What's In Stock</a></li>
+          <li><a href="#wholesale">Wholesale</a></li>
+          <li><a href="#location">Hours &amp; Location</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <div class="footer__info">
+          <p>
+            25600 Westheimer Pkwy #100<br>
+            Katy, TX 77494<br><br>
+            <a href="tel:+18323673839">(832) 367-3839</a><br><br>
+            Mon–Thu &amp; Sun: 9am – 9pm<br>
+            Fri–Sat: 9am – 10pm
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__btm">
+      <p>© 2026 Bazaar Istanbul — Katy, TX. All rights reserved.</p>
+      <div class="footer__badges">
+        <span class="footer__bdg">Certified Halal</span>
+        <span class="footer__bdg">@bazaaristanbulkaty</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JS ===== -->
+<script>
+  // Nav solidify on scroll
+  (function() {
+    var nav = document.getElementById('mainNav');
+    function onScroll() {
+      nav.classList.toggle('nav--solid', window.scrollY > 60);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // Mobile menu
+  (function() {
+    var ham = document.getElementById('navHam');
+    var mob = document.getElementById('navMob');
+    var cls = document.getElementById('navMobClose');
+
+    function openMenu() {
+      mob.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      ham.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      mob.classList.remove('open');
+      document.body.style.overflow = '';
+      ham.setAttribute('aria-expanded', 'false');
+    }
+
+    ham.addEventListener('click', openMenu);
+    cls.addEventListener('click', closeMenu);
+    document.querySelectorAll('.mob-nav-link').forEach(function(a) {
+      a.addEventListener('click', closeMenu);
+    });
+  })();
+
+  // Email signup
+  function doSignup() {
+    var email = document.getElementById('signupEmail').value.trim();
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      document.getElementById('signupEmail').focus();
+      document.getElementById('signupEmail').style.borderColor = '#7c1d2e';
+      return;
+    }
+    document.getElementById('signupRow').style.display = 'none';
+    document.getElementById('signupOk').style.display = 'block';
+  }
+  document.getElementById('signupEmail').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSignup();
+  });
+
+  // Wholesale form submit
+  function doFormSubmit() {
+    document.getElementById('wsFormBody').style.display = 'none';
+    document.getElementById('wsFormSuccess').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
